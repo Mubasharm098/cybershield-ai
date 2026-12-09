@@ -4,6 +4,11 @@
   font-family: Inter, Arial, sans-serif;
   color: #e2e8f0;
   background: #080d19;
+  font-synthesis: none;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
@@ -14,4 +19,37 @@ body {
 
 * {
   box-sizing: border-box;
+}
+
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: #22d3ee;
+  color: #080d19;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080d19;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 10px;
+}
+
+.cyber-grid {
+  background-image:
+    linear-gradient(rgba(34,211,238,0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34,211,238,0.045) 1px, transparent 1px);
+  background-size: 45px 45px;
 }
