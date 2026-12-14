@@ -6,9 +6,14 @@ import {
   ResponsiveContainer
 } from 'recharts'
 
-import { threatDistribution } from '../data/securityData'
+import { useSecurityStore } from '../store/securityStore'
+import { getThreatDistribution } from '../utils/securityAnalytics'
 
 export default function ThreatDistribution() {
+  const alerts = useSecurityStore(state => state.alerts)
+
+  const distribution = getThreatDistribution(alerts)
+
   return (
     <section className="bg-[#101827] border border-slate-800
       rounded-xl p-5 min-w-0">
@@ -18,54 +23,65 @@ export default function ThreatDistribution() {
       </h2>
 
       <p className="text-sm text-slate-500 mt-1">
-        Security alerts by category
+        Retained alerts by category
       </p>
 
       <div className="h-52">
 
-        <ResponsiveContainer width="100%" height="100%">
+        {distribution.length === 0 ? (
+          <div className="h-full flex items-center
+            justify-center text-slate-500">
+            No threats detected yet.
+          </div>
+        ) : (
+          <ResponsiveContainer width="100%" height="100%">
 
-          <PieChart>
+            <PieChart>
 
-            <Pie
-              data={threatDistribution}
-              dataKey="value"
-              nameKey="name"
-              innerRadius={55}
-              outerRadius={80}
-              paddingAngle={4}
-              stroke="none"
-            >
-              {threatDistribution.map((item) => (
-                <Cell key={item.name} fill={item.color} />
-              ))}
-            </Pie>
+              <Pie
+                data={distribution}
+                dataKey="value"
+                nameKey="name"
+                innerRadius={55}
+                outerRadius={80}
+                paddingAngle={3}
+                stroke="none"
+                isAnimationActive={false}
+              >
+                {distribution.map(item => (
+                  <Cell key={item.name} fill={item.color} />
+                ))}
+              </Pie>
 
-            <Tooltip
-              contentStyle={{
-                backgroundColor: '#0d1424',
-                border: '1px solid #334155',
-                borderRadius: '8px'
-              }}
-              itemStyle={{ color: '#e2e8f0' }}
-            />
+              <Tooltip
+                contentStyle={{
+                  backgroundColor: '#0d1424',
+                  border: '1px solid #334155',
+                  borderRadius: '8px'
+                }}
+                itemStyle={{ color: '#e2e8f0' }}
+              />
 
-          </PieChart>
+            </PieChart>
 
-        </ResponsiveContainer>
+          </ResponsiveContainer>
+        )}
 
       </div>
 
       <div className="space-y-3">
 
-        {threatDistribution.map((item) => (
+        {distribution.map(item => (
           <div key={item.name}
-            className="flex items-center justify-between text-sm">
+            className="flex items-center justify-between
+              gap-3 text-sm">
 
             <div className="flex items-center gap-2">
 
-              <span className="w-3 h-3 rounded-full"
-                style={{ backgroundColor: item.color }} />
+              <span
+                className="w-3 h-3 rounded-full"
+                style={{ backgroundColor: item.color }}
+              />
 
               <span className="text-slate-400">
                 {item.name}
@@ -74,13 +90,14 @@ export default function ThreatDistribution() {
             </div>
 
             <span className="text-white">
-              {item.value}%
+              {item.value} ({item.percentage}%)
             </span>
 
           </div>
         ))}
 
       </div>
+
     </section>
   )
 }
