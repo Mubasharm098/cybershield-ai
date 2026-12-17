@@ -313,7 +313,7 @@ export default function Dashboard() {
   </p>
 
   <p className="mt-2 text-cyan-400">
-    Simulation Platform | Version 1.1.0
+    Simulation Platform | Version 1.19
   </p>
 
 </div>
