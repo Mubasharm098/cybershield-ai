@@ -128,7 +128,7 @@ export default function Dashboard() {
         <div>
 
           <h1 className="text-3xl font-bold text-white">
-            Security Overview
+             Security Operations Overview
           </h1>
 
           <p className="text-slate-400 mt-2 text-sm">
@@ -306,13 +306,17 @@ export default function Dashboard() {
 
       {/* Dashboard Footer */}
 
-      <div className="text-center text-xs
-        text-slate-600 py-3">
+     <div className="text-center text-xs text-slate-500 py-4">
 
-        CyberShield AI — Security Operations Center
-        Simulation Platform
+  <p>
+    CyberShield AI — Security Operations Center
+  </p>
 
-      </div>
+  <p className="mt-2 text-cyan-400">
+    Simulation Platform | Version 1.1.0
+  </p>
+
+</div>
 
     </div>
   )
